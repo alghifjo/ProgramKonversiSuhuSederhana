@@ -42,6 +42,7 @@ Program ini dapat mengonversi satu nilai suhu dari salah satu skala asal (Celsiu
 | `ch`| byte | Karakter sementara saat membersihkan buffer input. |
 
 ## Flowchart
+![Flowchart Konversi Suhu] (Flowchart.png)
 
 ## Pseudocode
 
