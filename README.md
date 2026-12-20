@@ -299,5 +299,16 @@ endwhile
 endprogram
 
 ```
+## Tampilan menu
+```text
+=============================================
+     APLIKASI KONVERSI SUHU SEDERHANA        
+=============================================
+MENU UTAMA:
+1. Konversi Suhu Tunggal (C, F, K, R)
+2. Konversi Banyak Suhu & Statistik Rata-Rata
+3. Keluar
+Pilih menu (1-3):
+```
 
 ## Cara Menjalankan Program
