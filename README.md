@@ -24,30 +24,25 @@ Program ini dapat mengonversi satu nilai suhu dari salah satu skala asal (Celsiu
 - **Penghitung tidak bertambah saat error:** Total konversi hanya dihitung untuk input yang berhasil diproses.
 
 ## Kamus Data
-| Nama Variabel | Tipe Data | Keterangan / Fungsi dalam Program | 
-berjalan	bool	Status aktif loop utama program.
-totalKonversi	int	Total konversi suhu yang berhasil dilakukan.
-menu	int	Pilihan menu utama (1, 2, atau 3).
-menuValid	bool	Status validitas input menu.
-skala	string	Skala suhu asal (C, F, K, atau R).
-suhuAwal	float64	Nilai suhu awal yang diinput.
-suhuValid	bool	Status validasi batas nol mutlak suhu.
-celsius	float64	Hasil konversi dalam Celsius.
-fahrenheit	float64	Hasil konversi dalam Fahrenheit.
-kelvin	float64	Hasil konversi dalam Kelvin.
-reamur	float64	Hasil konversi dalam Reamur.
-kondisi	string	Klasifikasi suhu (misalnya Dingin, Panas).
-jumlahData	int	Banyaknya data suhu di Menu 2 (minimal 1).
-jumlahValid	bool	Status validitas jumlahData.
-i	int	Indeks loop data suhu di Menu 2.
-totalCelsius	float64	Akumulasi total suhu (Celsius) di Menu 2.
-minCelsius	float64	Suhu terendah (Celsius) di Menu 2.
-maxCelsius	float64	Suhu tertinggi (Celsius) di Menu 2.
-rataCelsius	float64	Rata-rata suhu (Celsius) di Menu 2.
-ulang	string	Konfirmasi kembali ke menu (y atau n).
-ulangValid	bool	Status validitas input ulang.
-ch	byte	Karakter sementara saat membersihkan buffer.
-nilai	float64	Nilai angka sementara di bacaAngkaFloat().
-valid	bool	Flag validitas pada fungsi baca input.
-pesan	string	Teks prompt untuk input angka float.
-suhu	float64	Parameter suhu untuk validasi/konversi.
+| Nama Variabel | Tipe Data | Keterangan / Fungsi dalam Program |
+|---|---|---|
+| `berjalan` | bool | Status aktif loop utama program. |
+| `menuValid, valid, suhuValid, jumlahValid, ulangValid` | bool | Flag status validitas input (menu, baca input, suhu, jumlah data, dan ulang). |
+| `menu` | int | Pilihan menu utama (1, 2, atau 3). |
+| `jumlahData` | int | Banyaknya data suhu di Menu 2 (minimal 1). |
+| `i` | int | Pencacah iterasi loop data suhu di Menu 2. |
+| `totalKonversi` |	int | Total konversi suhu yang berhasil dilakukan. |
+| `suhuAwal, suhu, nilai` | float64 | Nilai suhu input/parameter/sementara sebelum diproses. |
+| `celsius, fahrenheit, kelvin, reamur` |	float64 |	Hasil konversi suhu ke empat skala utama. |
+| `otalCelsius, rataCelsius, minCelsius, maxCelsius` | float64 |	Statistik suhu (total, rata-rata, terendah, tertinggi) di Menu 2 dalam Celsius. |
+| `skala` |	string | Skala suhu asal (C, F, K, atau R). |
+| `ulang` |	string | Konfirmasi kembali ke menu (y atau n). |
+| `kondisi` | string | Klasifikasi suhu (misalnya Dingin, Panas). |
+| `pesan` |	string | Teks prompt untuk input angka float. |
+| `ch`| byte | Karakter sementara saat membersihkan buffer input. |
+
+## Flowchart
+
+## Pseudocode
+
+## Cara Menjalankan Program
