@@ -39,11 +39,265 @@ Program ini dapat mengonversi satu nilai suhu dari salah satu skala asal (Celsiu
 | `ulang` |	string | Konfirmasi kembali ke menu (y atau n). |
 | `kondisi` | string | Klasifikasi suhu (misalnya Dingin, Panas). |
 | `pesan` |	string | Teks prompt untuk input angka float. |
-| `ch`| byte | Karakter sementara saat membersihkan buffer input. |
 
 ## Flowchart
 ![Flowchart Konversi Suhu](docs/Flowchart.png)
 
 ## Pseudocode
+
+```text
+Program KonversiSuhuSederhana
+kamus
+    berjalan, menuValid, valid, suhuValid, jumlahValid, ulangValid: boolean
+    menu, jumlahData, i, totalKonversi: integer
+    suhuAwal, celsius, fahrenheit, kelvin, reamur: real
+    totalCelsius, rataCelsius, minCelsius, maxCelsius: real
+    skala, ulang, kondisi: string
+
+algoritma
+    berjalan <- true
+    totalKonversi <- 0
+
+    output("=== APLIKASI KONVERSI SUHU SEDERHANA ===")
+
+    while berjalan == true do
+        output("MENU UTAMA:")
+        output("1. Konversi Suhu Tunggal (C, F, K, R)")
+        output("2. Konversi Banyak Suhu & Statistik Rata-Rata")
+        output("3. Keluar")
+
+        menuValid <- false
+        while menuValid == false do
+            output("Pilih menu (1-3): ")
+            input(menu)
+            if input bukan integer then
+                output("Error: Pilihan menu harus berupa angka 1, 2, atau 3.")
+            else if menu < 1 or menu > 3 then
+                output("Error: Menu tidak tersedia! Silakan pilih 1, 2, atau 3.")
+            else
+                menuValid <- true
+            endif
+        endwhile
+
+        if menu == 1 then
+            // Validasi input skala asal
+            valid <- false
+            while valid == false do
+                output("Pilih skala asal (C, F, K, R): ")
+                input(skala)
+                if skala == "C" or skala == "c" then
+                    skala <- "C"
+                    valid <- true
+                else if skala == "F" or skala == "f" then
+                    skala <- "F"
+                    valid <- true
+                else if skala == "K" or skala == "k" then
+                    skala <- "K"
+                    valid <- true
+                else if skala == "R" or skala == "r" then
+                    skala <- "R"
+                    valid <- true
+                else
+                    output("Error: Skala tidak valid! Hanya boleh memilih C, F, K, atau R.")
+                endif
+            endwhile
+
+            // Validasi nilai suhu & batas nol mutlak
+            suhuValid <- false
+            while suhuValid == false do
+                output("Masukkan nilai suhu: ")
+                input(suhuAwal)
+                if input bukan real then
+                    output("Error: Input harus berupa angka.")
+                else if (skala == "C" and suhuAwal < -273.15) or
+                        (skala == "F" and suhuAwal < -459.67) or
+                        (skala == "K" and suhuAwal < 0) or
+                        (skala == "R" and suhuAwal < -218.52) then
+                    output("Error: Suhu di bawah batas nol mutlak.")
+                else
+                    suhuValid <- true
+                endif
+            endwhile
+
+            // Konversi ke Celsius lalu ke semua skala
+            if skala == "C" then
+                celsius <- suhuAwal
+            else if skala == "F" then
+                celsius <- (suhuAwal - 32.0) * 5.0 / 9.0
+            else if skala == "K" then
+                celsius <- suhuAwal - 273.15
+            else
+                celsius <- suhuAwal * 5.0 / 4.0
+            endif
+
+            fahrenheit <- (celsius * 9.0 / 5.0) + 32.0
+            kelvin <- celsius + 273.15
+            reamur <- celsius * 4.0 / 5.0
+
+            // Klasifikasi kondisi suhu
+            if celsius < 0 then
+                kondisi <- "Beku (Di bawah titik beku air)"
+            else if celsius < 15 then
+                kondisi <- "Dingin"
+            else if celsius < 25 then
+                kondisi <- "Sejuk / Normal"
+            else if celsius < 35 then
+                kondisi <- "Hangat"
+            else if celsius < 100 then
+                kondisi <- "Panas"
+            else
+                kondisi <- "Mendidih (Di atas titik didih air)"
+            endif
+
+            output("Celsius: ", celsius)
+            output("Fahrenheit: ", fahrenheit)
+            output("Kelvin: ", kelvin)
+            output("Reamur: ", reamur)
+            output("Kondisi: ", kondisi)
+            totalKonversi <- totalKonversi + 1
+
+        else if menu == 2 then
+            jumlahValid <- false
+            while jumlahValid == false do
+                output("Masukkan jumlah data suhu yang akan dikonversi (minimal 1): ")
+                input(jumlahData)
+                if input bukan integer then
+                    output("Error: Jumlah data harus berupa bilangan bulat.")
+                else if jumlahData < 1 then
+                    output("Error: Jumlah data minimal adalah 1.")
+                else
+                    jumlahValid <- true
+                endif
+            endwhile
+
+            totalCelsius <- 0
+            minCelsius <- 0
+            maxCelsius <- 0
+
+            i <- 1
+            while i <= jumlahData do
+                output("Data Suhu ke-", i)
+
+                valid <- false
+                while valid == false do
+                    output("Pilih skala asal (C, F, K, R): ")
+                    input(skala)
+                    if skala == "C" or skala == "c" then
+                        skala <- "C"
+                        valid <- true
+                    else if skala == "F" or skala == "f" then
+                        skala <- "F"
+                        valid <- true
+                    else if skala == "K" or skala == "k" then
+                        skala <- "K"
+                        valid <- true
+                    else if skala == "R" or skala == "r" then
+                        skala <- "R"
+                        valid <- true
+                    else
+                        output("Error: Skala tidak valid! Hanya boleh memilih C, F, K, atau R.")
+                    endif
+                endwhile
+
+                suhuValid <- false
+                while suhuValid == false do
+                    output("Masukkan nilai suhu: ")
+                    input(suhuAwal)
+                    if input bukan real then
+                        output("Error: Input harus berupa angka.")
+                    else if (skala == "C" and suhuAwal < -273.15) or
+                            (skala == "F" and suhuAwal < -459.67) or
+                            (skala == "K" and suhuAwal < 0) or
+                            (skala == "R" and suhuAwal < -218.52) then
+                        output("Error: Suhu di bawah batas nol mutlak.")
+                    else
+                        suhuValid <- true
+                    endif
+                endwhile
+
+                if skala == "C" then
+                    celsius <- suhuAwal
+                else if skala == "F" then
+                    celsius <- (suhuAwal - 32.0) * 5.0 / 9.0
+                else if skala == "K" then
+                    celsius <- suhuAwal - 273.15
+                else
+                    celsius <- suhuAwal * 5.0 / 4.0
+                endif
+
+                fahrenheit <- (celsius * 9.0 / 5.0) + 32.0
+                kelvin <- celsius + 273.15
+                reamur <- celsius * 4.0 / 5.0
+
+                if celsius < 0 then
+                    kondisi <- "Beku (Di bawah titik beku air)"
+                else if celsius < 15 then
+                    kondisi <- "Dingin"
+                else if celsius < 25 then
+                    kondisi <- "Sejuk / Normal"
+                else if celsius < 35 then
+                    kondisi <- "Hangat"
+                else if celsius < 100 then
+                    kondisi <- "Panas"
+                else
+                    kondisi <- "Mendidih (Di atas titik didih air)"
+                endif
+
+                output("Celsius: ", celsius)
+                output("Fahrenheit: ", fahrenheit)
+                output("Kelvin: ", kelvin)
+                output("Reamur: ", reamur)
+                output("Kondisi: ", kondisi)
+
+                totalCelsius <- totalCelsius + celsius
+                if i == 1 then
+                    minCelsius <- celsius
+                    maxCelsius <- celsius
+                else
+                    if celsius < minCelsius then
+                        minCelsius <- celsius
+                    endif
+                    if celsius > maxCelsius then
+                        maxCelsius <- celsius
+                    endif
+                endif
+
+                totalKonversi <- totalKonversi + 1
+                i <- i + 1
+            endwhile
+
+            rataCelsius <- totalCelsius / jumlahData
+            output("Jumlah Data: ", jumlahData)
+            output("Rata-rata Suhu (C): ", rataCelsius)
+            output("Suhu Terendah (C): ", minCelsius)
+            output("Suhu Tertinggi (C): ", maxCelsius)
+
+        else if menu == 3 then
+            berjalan <- false
+        endif
+
+        if berjalan == true then
+            ulangValid <- false
+            while ulangValid == false do
+                output("Kembali ke menu utama? (y/n): ")
+                input(ulang)
+                if ulang == "y" or ulang == "Y" then
+                    ulangValid <- true
+                else if ulang == "n" or ulang == "N" then
+                    ulangValid <- true
+                    berjalan <- false
+                else
+                    output("Error: Pilihan tidak valid! Ketik 'y' atau 'n'.")
+                endif
+            endwhile
+        endif
+    endwhile
+
+    output("Terima kasih! Total konversi: ", totalKonversi)
+    output("Program selesai.")
+endwhile
+endprogram
+
+```
 
 ## Cara Menjalankan Program
