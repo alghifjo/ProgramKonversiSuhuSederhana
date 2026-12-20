@@ -43,6 +43,11 @@ Program ini dapat mengonversi satu nilai suhu dari salah satu skala asal (Celsiu
 ## Flowchart
 ![Flowchart Konversi Suhu](docs/Flowchart.png)
 
+## Penjelasan Alur Flowchart
+- **Menu 1 (Tunggal):** Input skala (C/F/K/R) → validasi skala → input nilai suhu → validasi angka & batas nol mutlak → konversi ke C/F/K/R + klasifikasi → cetak hasil & tambah totalKonversi.
+- **Menu 2 (Banyak Data):** Input jumlahData (minimal 1) → ulangi proses konversi & validasi tiap data sambil memperbarui total, min, max, dan totalKonversi → hitung rata-rata & cetak statistik.
+- **Menu 3 (Keluar):** Cetak totalKonversi → SELESAI.
+
 ## Pseudocode
 
 ```text
@@ -312,3 +317,21 @@ Pilih menu (1-3):
 ```
 
 ## Cara Menjalankan Program
+
+**1. Clone Repository**
+
+```bash
+git [https://github.com/alghifjo/ProgramKonversiSuhuSederhana.git]
+```
+
+**2. Masuk ke Folder Project**
+
+```bash
+cd 
+```
+
+**3. Jalankan Program**
+
+```bash
+go run main.go
+```
