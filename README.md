@@ -41,7 +41,7 @@ Program ini dapat mengonversi satu nilai suhu dari salah satu skala asal (Celsiu
 | `pesan` |	string | Teks prompt untuk input angka float. |
 
 ## Flowchart
-![Flowchart Konversi Suhu](docs/flowchart_konversi.jpeg)
+![Flowchart Konversi Suhu](flowchart_konversi.jpeg)
 
 ## Penjelasan Alur Flowchart
 - **Menu 1 (Tunggal):** Input skala (C/F/K/R) → validasi skala → input nilai suhu → validasi angka & batas nol mutlak → konversi ke C/F/K/R + klasifikasi → cetak hasil & tambah totalKonversi.
