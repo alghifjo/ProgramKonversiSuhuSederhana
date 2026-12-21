@@ -321,13 +321,13 @@ Pilih menu (1-3):
 **1. Clone Repository**
 
 ```bash
-git [https://github.com/alghifjo/ProgramKonversiSuhuSederhana.git]
+git clone https://github.com/alghifjo/ProgramKonversiSuhuSederhana.git
 ```
 
 **2. Masuk ke Folder Project**
 
 ```bash
-cd 
+cd ProgramKonversiSuhuSederhana
 ```
 
 **3. Jalankan Program**
