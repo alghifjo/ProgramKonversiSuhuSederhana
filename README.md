@@ -34,7 +34,7 @@ Program ini dapat mengonversi satu nilai suhu dari salah satu skala asal (Celsiu
 | `totalKonversi` |	int | Total konversi suhu yang berhasil dilakukan. |
 | `suhuAwal, suhu, nilai` | float64 | Nilai suhu input/parameter/sementara sebelum diproses. |
 | `celsius, fahrenheit, kelvin, reamur` |	float64 |	Hasil konversi suhu ke empat skala utama. |
-| `otalCelsius, rataCelsius, minCelsius, maxCelsius` | float64 |	Statistik suhu (total, rata-rata, terendah, tertinggi) di Menu 2 dalam Celsius. |
+| `totalCelsius, rataCelsius, minCelsius, maxCelsius` | float64 |	Statistik suhu (total, rata-rata, terendah, tertinggi) di Menu 2 dalam Celsius. |
 | `skala` |	string | Skala suhu asal (C, F, K, atau R). |
 | `ulang` |	string | Konfirmasi kembali ke menu (y atau n). |
 | `kondisi` | string | Klasifikasi suhu (misalnya Dingin, Panas). |
