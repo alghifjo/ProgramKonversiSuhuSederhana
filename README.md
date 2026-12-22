@@ -4,7 +4,7 @@ Untuk membantu mengkonversikan suhu dengan sederhana.
 
 ## Anggota
 - Muhammad Rifqi Alghifari - 110022600114
-- Sahala Sitanggang - 
+- Sahala Sitanggang - 110022600004
 - Alfatar Maynaufal Musa - 110022600154
 
 ## Deskripsi
